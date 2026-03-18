@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推箱子小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>推箱子</h1>
+        <div id="level-info">第 <span id="level-num">1</span> 关</div>
+        <div id="game-board"></div>
+        <div class="controls">
+            <button id="reset-btn">重新开始</button>
+            <label for="level-select">选关：</label>
+            <select id="level-select" aria-label="选择关卡"></select>
+            <button id="toggle-bgm-btn">音乐 开/关</button>
+            <p>使用方向键或 WASD 移动</p>
+            <div class="mobile-controls" aria-label="触控方向键">
+                <div class="row">
+                    <button id="btn-up" class="mc-btn">▲</button>
+                </div>
+                <div class="row">
+                    <button id="btn-left" class="mc-btn">◀</button>
+                    <button id="btn-down" class="mc-btn">▼</button>
+                    <button id="btn-right" class="mc-btn">▶</button>
+                </div>
+            </div>
+        </div>
+        <div id="editor-controls">
+            <button id="toggle-editor-btn">进入编辑器</button>
+            <div id="editor-panel" style="display:none;">
+                <div class="toolbox">
+                    <span>工具：</span>
+                    <label><input type="radio" name="tool" value="wall" checked> 墙</label>
+                    <label><input type="radio" name="tool" value="box"> 箱子</label>
+                    <label><input type="radio" name="tool" value="target"> 目标</label>
+                    <label><input type="radio" name="tool" value="player"> 人</label>
+                    <label><input type="radio" name="tool" value="eraser"> 橡皮</label>
+                    <span class="hint">大小固定：10×10；目标数需等于箱子数</span>
+                </div>
+                <div class="editor-actions">
+                    <button id="editor-new">新建空白</button>
+                    <button id="editor-load-current">加载当前关卡</button>
+                    <button id="editor-save-new">保存为新关卡</button>
+                    <button id="editor-save-over">覆盖当前关卡</button>
+                    <button id="editor-undo">撤回</button>
+                    <button id="editor-export-code">导出关卡代码</button>
+                    <span id="editor-stats"></span>
+                </div>
+                <div id="editor-board"></div>
+            </div>
+        </div>
+    </div>
+    <audio id="bgm-audio" preload="auto"></audio>
+    <script src="game.js"></script>
+</body>
+</html>
